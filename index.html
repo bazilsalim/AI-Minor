@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Thermostat – Optimal Temperature Tuning</title>
+    <meta name="description"
+        content="An academic AI project demonstrating search algorithms for optimal thermostat temperature tuning to minimize energy consumption and maximize comfort.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="light-theme">
+    <!-- Landing Page -->
+    <section id="landing-page" class="view">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="badge">A* SEARCH OPTIMIZATION</div>
+                <h1>Smart Thermostat</h1>
+                <p>Optimal temperature tuning using Informed Search strategies.</p>
+                <div class="hero-actions">
+                    <button id="start-btn" class="btn-primary">Start Simulation <i class="fas fa-play"></i></button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card thermostat-preview">
+                    <div class="temp-display">22°C</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-brain"></i>
+                <h3>A* Algorithm</h3>
+                <p>Optimal path finding with f(n) = g(n) + h(n).</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-microchip"></i>
+                <h3>State Space</h3>
+                <p>Efficient temperature transition mapping.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Energy Analytics</h3>
+                <p>Live consumption tracking and metrics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulation Page -->
+    <section id="simulation-page" class="view hidden">
+        <header class="sim-header">
+            <div class="logo">Smart<span>Thermostat</span></div>
+            <nav>
+                <button id="back-to-landing" class="btn-text"><i class="fas fa-chevron-left"></i> Home</button>
+                <button id="theme-toggle" class="btn-icon" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+            </nav>
+        </header>
+
+        <main class="sim-container">
+            <!-- Sidebar: Controls -->
+            <aside class="controls-panel">
+                <div class="card">
+                    <h3>Simulation Settings</h3>
+                    <div class="input-group">
+                        <label for="current-temp">Current Temperature (°C)</label>
+                        <input type="number" id="current-temp" value="18" min="10" max="40">
+                    </div>
+                    <div class="input-group">
+                        <label for="target-temp">Target Temperature (°C)</label>
+                        <input type="number" id="target-temp" value="24" min="10" max="40">
+                    </div>
+                    <div class="input-group">
+                        <label for="energy-cost">Energy Cost (per degree)</label>
+                        <div class="slider-container">
+                            <input type="range" id="energy-cost" min="0.5" max="5.0" step="0.5" value="1.5">
+                            <span id="cost-value">1.5</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Search Strategy</label>
+                        <div class="algorithm-badge">A* Algorithm (Informed Search)</div>
+                    </div>
+                    <div class="input-group checkbox-group" id="heuristic-container">
+                        <label class="switch">
+                            <input type="checkbox" id="use-heuristic" checked>
+                            <span class="slider-round"></span>
+                        </label>
+                        <span>Enable Heuristic (A*)</span>
+                    </div>
+                    <button id="run-btn" class="btn-run">Run Optimization</button>
+                    <button id="reset-btn" class="btn-outline">Reset</button>
+                </div>
+
+                <div class="card algorithm-info" id="algo-tooltip">
+                    <h4>How A* Works</h4>
+                    <p id="algo-desc">A* combines the cost to reach the current state (g) and an estimated cost to the
+                        goal (h) to find the absolute optimal path with minimal exploration.</p>
+                </div>
+            </aside>
+
+            <!-- Main Content: Visualization -->
+            <section class="vis-panel">
+                <div class="vis-header">
+                    <h2>Live Visualization</h2>
+                    <div class="stats-bar">
+                        <div class="stat-item">Nodes Explored: <span id="nodes-count">0</span></div>
+                        <div class="stat-item">Path Cost: <span id="path-cost">0</span></div>
+                    </div>
+                </div>
+
+                <div class="card vis-container" id="nodes-vis">
+                    <!-- Nodes will be rendered here dynamically -->
+                    <div class="empty-state">
+                        <i class="fas fa-wind"></i>
+                        <p>Configure settings and run optimization to visualize the search path.</p>
+                    </div>
+                </div>
+
+                <div class="card chart-container">
+                    <canvas id="energyLogChart"></canvas>
+                </div>
+
+                <div class="card comparison-container">
+                    <h3>Execution Metrics</h3>
+                    <div class="table-responsive">
+                        <table id="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Nodes Explored</th>
+                                    <th>Path Cost</th>
+                                    <th>Time (ms)</th>
+                                    <th>Optimality</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Results appended here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p><strong>Assignment:</strong> Smart thermostat temperature tuning</p>
+            <p><strong>Student:</strong> Bazil Salim | <strong>Course:</strong> Artificial Intelligence
+
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
